@@ -10,7 +10,7 @@
       <dd><%= it.course.description %></dd>
     </div>
     <div class="mb-4 flex flex-wrap gap-2">
-      <dt class="text-gray-500">Всего пользователей</dt>
+      <dt class="text-gray-500">Пользователей в сервисе</dt>
       <dd><%= it.usersCount %></dd>
     </div>
   </dl>

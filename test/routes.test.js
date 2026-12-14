@@ -55,8 +55,8 @@ describe("courses", () => {
     const res = await app.inject({ method: "GET", url: "/courses/1" });
 
     expect(res.statusCode).toBe(200);
-    expect(res.payload).toContain("Всего пользователей");
-    expect(res.payload).toMatch(/Всего пользователей<\/dt>\s*<dd>2<\/dd>/);
+    expect(res.payload).toContain("Пользователей в сервисе");
+    expect(res.payload).toMatch(/Пользователей в сервисе<\/dt>\s*<dd>2<\/dd>/);
   });
 
   it("создаёт курс", async () => {
