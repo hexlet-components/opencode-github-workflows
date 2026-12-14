@@ -40,6 +40,25 @@ describe("courses", () => {
     expect(res.statusCode).toBe(404);
   });
 
+  it("показывает на странице курса общее число пользователей", async () => {
+    await app.inject({
+      method: "POST",
+      url: "/users",
+      ...form({
+        name: "bob",
+        email: "bob@example.com",
+        password: "secret", // betterleaks:allow пароль тестовой формы
+        passwordConfirmation: "secret",
+      }),
+    });
+
+    const res = await app.inject({ method: "GET", url: "/courses/1" });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.payload).toContain("Всего пользователей");
+    expect(res.payload).toMatch(/Всего пользователей<\/dt>\s*<dd>2<\/dd>/);
+  });
+
   it("создаёт курс", async () => {
     const res = await app.inject({
       method: "POST",

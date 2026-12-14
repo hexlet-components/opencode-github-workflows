@@ -32,7 +32,10 @@ export default async (app, _opts) => {
       return res.code(404).send("Course not found");
     }
 
-    return res.view("courses/show", { course, flash: res.flash() });
+    const { rows: usersCountRows } = await db.query("SELECT COUNT(*)::int AS count FROM users");
+    const usersCount = usersCountRows[0].count;
+
+    return res.view("courses/show", { course, usersCount, flash: res.flash() });
   });
 
   // Создание курса
