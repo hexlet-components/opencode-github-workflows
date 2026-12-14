@@ -37,7 +37,7 @@ export default fp(async (fastify) => {
     ]);
   }
 
-  const users = [{ name: "admin", email: "admin@example.com", password: "admin" }];
+  const users = [{ name: "admin", email: "admin@example.com", password: "admin" }]; // betterleaks:allow учебный пароль демо-данных
 
   for (const user of users) {
     await db.query("INSERT INTO users (name, email, password) VALUES ($1, $2, $3)", [

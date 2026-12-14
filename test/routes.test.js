@@ -92,7 +92,7 @@ describe("users", () => {
       ...form({
         name: "bob",
         email: "bob@example.com",
-        password: "secret",
+        password: "secret", // betterleaks:allow пароль тестовой формы
         passwordConfirmation: "other",
       }),
     });
