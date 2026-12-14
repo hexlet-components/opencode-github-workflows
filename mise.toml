@@ -6,20 +6,30 @@ lychee = "latest"
 node = "26"
 "npm:@commitlint/cli" = "latest"
 "npm:@commitlint/config-conventional" = "latest"
+osv-scanner = "latest"
 pkl = "latest"
+pnpm = "12"
 rumdl = "latest"
 typos = "latest"
 
 # Задачи проекта живут здесь, Makefile только проксирует make <задача> в mise run.
-# Первая настройка (AGENTS.md) ставит зависимости стека в setup перед hk install
-# и заполняет test.
+# Точную версию pnpm задаёт packageManager в package.json, здесь только мажор.
 [tasks.setup]
 description = "Поставить зависимости и git-хуки"
-run = ["hk install"]
+run = ["pnpm install --frozen-lockfile", "hk install"]
+
+[tasks.build]
+description = "Собрать ассеты"
+run = "pnpm run build"
+
+[tasks.dev]
+description = "Запустить приложение с перезапуском"
+run = "pnpm run dev"
 
 [tasks.test]
-description = "Тесты стека"
-run = 'echo "test не настроен, см. AGENTS.md" >&2; exit 1'
+description = "Тесты приложения, ассеты собираются заранее"
+depends = ["build"]
+run = "pnpm test"
 
 [tasks.check]
 description = "Все проверки, тот же набор, что гоняет CI"
